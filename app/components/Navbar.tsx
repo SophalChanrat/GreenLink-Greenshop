@@ -26,7 +26,7 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isDarkHero = activePage === 'home' || activePage === 'about';
+  const isDarkHero = true; // All pages now have dark hero sections
   const useWhiteText = isDarkHero && !scrolled;
 
   const handleNav = (page: Page) => {

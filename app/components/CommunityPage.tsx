@@ -43,42 +43,45 @@ export default function CommunityPage({ onNavigate }: { onNavigate: (p: Page) =>
   });
 
   return (
-    <div className="pt-[72px] bg-gray-50 min-h-screen">
-
+    <div className="min-h-screen bg-gray-50">
       {/* ─── HERO HEADER ────────────────────────── */}
-      <div className="bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="relative bg-gradient-to-br from-green-950 via-green-900 to-teal-900 overflow-hidden">
+        {/* Background texture matching home */}
+        <div className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #22c55e 0%, transparent 50%), radial-gradient(circle at 80% 20%, #0d9488 0%, transparent 40%)' }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs font-semibold tracking-widest uppercase text-green-600 font-mono mb-4">GreenLink Community</p>
-              <h1 className="font-display text-4xl lg:text-5xl font-bold text-green-950 mb-4">
-                Green businesses<br />across <em className="text-green-600">Phnom Penh</em>
+              <p className="text-xs font-semibold tracking-widest uppercase text-green-400 font-mono mb-4">GreenLink Community</p>
+              <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4">
+                Green businesses<br />across <em className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400 italic">Phnom Penh</em>
               </h1>
-              <p className="text-gray-500 max-w-lg leading-relaxed mb-8">
+              <p className="text-green-200/70 max-w-lg text-lg leading-relaxed mb-8">
                 Cafés and restaurants verified for eco-friendly packaging use. Earn your GreenLink badge
                 by meeting purchasing thresholds.
               </p>
               <div className="flex gap-3 flex-wrap">
                 {[
-                  { Icon: Users, val: '84 Members', color: 'text-green-600 bg-green-50 border-green-200' },
-                  { Icon: Award, val: '52 Badge Holders', color: 'text-teal-600 bg-teal-50 border-teal-200' },
-                  { Icon: MapPin, val: '12 Districts', color: 'text-green-600 bg-green-50 border-green-200' },
-                  { Icon: Leaf, val: '1.2t / Month', color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
+                  { Icon: Users, val: '84 Members', color: 'text-green-300 bg-green-500/20 border-green-400/30' },
+                  { Icon: Award, val: '52 Badge Holders', color: 'text-teal-300 bg-teal-500/20 border-teal-400/30' },
+                  { Icon: MapPin, val: '12 Districts', color: 'text-green-300 bg-green-500/20 border-green-400/30' },
+                  { Icon: Leaf, val: '1.2t / Month', color: 'text-emerald-300 bg-emerald-500/20 border-emerald-400/30' },
                 ].map(({ Icon, val, color }, i) => (
-                  <div key={i} className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border ${color}`}>
+                  <div key={i} className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border backdrop-blur-sm ${color}`}>
                     <Icon size={14} strokeWidth={2.2} />
                     {val}
                   </div>
                 ))}
               </div>
             </div>
-            <div className="relative h-72 rounded-3xl overflow-hidden shadow-xl shadow-green-900/15">
+            <div className="relative h-72 rounded-3xl overflow-hidden shadow-2xl shadow-green-950/50">
               <Image src="/district.png" alt="Phnom Penh districts" fill className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-green-950/80 to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
                 <div className="flex gap-2 flex-wrap">
                   {DISTRICTS.slice(0, 4).map(d => (
-                    <span key={d.name} className="px-2.5 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-semibold text-green-900 shadow">
+                    <span key={d.name} className="px-2.5 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-xs font-semibold text-white shadow-lg">
                       {d.name}
                     </span>
                   ))}
@@ -265,7 +268,7 @@ export default function CommunityPage({ onNavigate }: { onNavigate: (p: Page) =>
 
                 <button
                   onClick={() => onNavigate('about')}
-                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-white text-green-800 font-bold rounded-xl hover:bg-green-50 transition-colors duration-200 shadow-lg"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-white text-green-800 font-bold rounded-full hover:bg-green-50 transition-all duration-200 hover:-translate-y-0.5 shadow-xl hover:shadow-white/20"
                 >
                   Learn About Verification
                   <ArrowRight size={16} />

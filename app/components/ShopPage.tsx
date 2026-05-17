@@ -71,31 +71,33 @@ export default function ShopPage() {
   ];
 
   return (
-    <div className="pt-[72px] min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 font-mono mb-3">Green Shop</p>
-          <h1 className="font-display text-4xl lg:text-5xl font-bold text-green-950 mb-3">
-            Verified <em className="text-green-600">Eco-Packaging</em>
+    <div className="min-h-screen bg-gray-50">
+      {/* ─── HERO HEADER ────────────────────────── */}
+      <div className="relative bg-gradient-to-br from-green-950 via-green-900 to-teal-900 overflow-hidden">
+        {/* Background texture matching home */}
+        <div className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, #22c55e 0%, transparent 50%), radial-gradient(circle at 80% 20%, #0d9488 0%, transparent 40%)' }}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-12 md:pt-40 md:pb-20">
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-400 font-mono mb-3">Green Shop</p>
+          <h1 className="font-display text-4xl lg:text-5xl font-bold text-white mb-4">
+            Verified <em className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400 italic">Eco-Packaging</em>
           </h1>
-          <p className="text-gray-500 max-w-xl">
+          <p className="text-green-200/70 max-w-xl text-lg mb-8">
             Every product NF5-classified and GreenLink-verified. Only Tier 1 & Tier 2 materials — no greenwashing.
           </p>
-        </div>
 
-        {/* NF5 filter strip */}
-        <div className="max-w-7xl mx-auto px-6 pb-4">
-          <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-none">
-            <span className="text-xs font-mono font-medium text-gray-400 uppercase tracking-wider flex-shrink-0">NF5 Filter:</span>
+          {/* NF5 filter strip */}
+          <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+            <span className="text-xs font-mono font-medium text-green-300/60 uppercase tracking-wider flex-shrink-0">NF5 Filter:</span>
             {nf5Filters.map(btn => (
               <button
                 key={btn.v}
                 onClick={() => set({ nf5: btn.v })}
-                className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
+                className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border backdrop-blur-sm transition-all duration-200 ${
                   filters.nf5 === btn.v
-                    ? 'bg-green-700 text-white border-green-700 shadow-sm'
-                    : 'bg-white text-gray-500 border-gray-200 hover:border-green-400 hover:text-green-700'
+                    ? 'bg-green-500 text-white border-green-400 shadow-lg shadow-green-500/20'
+                    : 'bg-white/10 text-green-100/80 border-white/20 hover:border-green-400/50 hover:text-white hover:bg-white/20'
                 }`}
               >
                 {btn.l}
@@ -104,6 +106,7 @@ export default function ShopPage() {
           </div>
         </div>
       </div>
+
 
       {/* Layout */}
       <div className="max-w-7xl mx-auto px-6 py-8">
