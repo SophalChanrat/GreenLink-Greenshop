@@ -1,0 +1,167 @@
+.page { padding-top: 72px; }
+
+/* Header */
+.header {
+  padding: 64px 0 56px;
+  background: linear-gradient(160deg, var(--surface-2), #fff);
+  border-bottom: 1px solid var(--border);
+}
+.communityChips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+
+/* District Grid */
+.districtGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.districtCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s;
+}
+.districtCard:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--g3); }
+
+.districtMap {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.districtCount {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  color: var(--g8);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--g3);
+}
+
+.districtBody { padding: 20px; }
+.districtName {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.districtKhmer {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.districtStats { display: flex; gap: 16px; }
+.dStat {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dStat strong { color: var(--g8); font-weight: 700; }
+
+/* Member Directory */
+.memberListHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.filterRow { display: flex; gap: 8px; }
+
+.membersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.memberCard {
+  display: flex;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.22s;
+  align-items: center;
+}
+.memberCard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--g3); }
+
+.memberAvatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: var(--g2);
+}
+.memberInfo { flex: 1; min-width: 0; }
+.memberName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.memberType { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.memberBadges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.memberImpact {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.memberImpact strong { color: var(--g7); font-weight: 700; }
+
+/* Badge CTA */
+.badgeCta {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: linear-gradient(135deg, var(--g9), var(--ink));
+  border-radius: 24px;
+  padding: 40px;
+  color: #fff;
+  flex-wrap: wrap;
+}
+.badgeCtaIcon { flex-shrink: 0; }
+.badgeCtaContent { flex: 1; min-width: 280px; }
+.badgeCtaTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.badgeCtaTitle em { color: var(--g4); }
+.badgeCtaDesc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.badgeCtaChips { display: flex; gap: 8px; flex-wrap: wrap; }
+.badgeCtaChips .chip-green { background: rgba(187,247,208,0.15); color: var(--g3); border-color: rgba(187,247,208,0.25); }
+.badgeCtaChips .chip-teal  { background: rgba(153,246,228,0.12); color: var(--teal-light); border-color: rgba(153,246,228,0.22); }
+
+@media (max-width: 900px) {
+  .districtGrid { grid-template-columns: repeat(2, 1fr); }
+  .membersGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .districtGrid { grid-template-columns: 1fr; }
+  .badgeCta { padding: 28px; }
+}
