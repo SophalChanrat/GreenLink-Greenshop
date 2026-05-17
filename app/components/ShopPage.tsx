@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import styles from './ShopPage.module.css';
+import { Search, SlidersHorizontal, CheckCircle, ChevronDown, X } from 'lucide-react';
 
 interface Product {
   id: string;
@@ -14,44 +14,41 @@ interface Product {
   flow: string;
   price: string;
   chips: string[];
-  meta: { flow: string; risk: string; kh: string; t_flow: string; t_risk: string };
+  meta: { flow: string; risk: string; kh: string; t_flow: 'green' | 'amber' | 'red'; t_risk: 'green' | 'amber' | 'red' };
 }
 
 const PRODUCTS: Product[] = [
-  { id: 'GL-001', img: '/bagasse-bowl.png',  name: 'Bagasse Round Bowl 750ml',   supplier: 'EcoWrap Supplier · Phnom Penh',   tier: '1', mat: 'bagasse',  use: 'hot soup', flow: 'compost',  price: '$0.18', chips: ['Bagasse','95°C Max','Home compost','Low carbon'],   meta: { flow: 'Community compost → backyard', risk: 'Mold if stored wet',      kh: '72% composted',            t_flow: 't1', t_risk: 't1' } },
-  { id: 'GL-002', img: '/palm-leaf.png',     name: 'Palm Leaf Plate 10"',         supplier: 'LeafPack Co. · Kampong Cham',     tier: '1', mat: 'palm',     use: 'dry oily', flow: 'compost',  price: '$0.22', chips: ['Palm leaf','120°C Max','Home compost','Oil resistant'],meta: { flow: 'Backyard compost',             risk: 'Methane if landfill',      kh: '68% composted',            t_flow: 't1', t_risk: 't1' } },
-  { id: 'GL-003', img: '/bamboo-cup.png',    name: 'Bamboo Fiber Cup 12oz',       supplier: 'GreenViet · Cross-border',        tier: '1', mat: 'bamboo',   use: 'hot',      flow: 'compost',  price: '$0.31', chips: ['Bamboo fiber','100°C Max','Home compost'],              meta: { flow: 'Backyard compost',             risk: 'Mold if stored damp',      kh: '65% composted',            t_flow: 't1', t_risk: 't3' } },
-  { id: 'GL-004', img: '/products.png',      name: 'Molded Pulp Clamshell',       supplier: 'EcoPulp KH · Phnom Penh',        tier: '1', mat: 'pulp',     use: 'oily',     flow: 'compost',  price: '$0.25', chips: ['Recycled pulp','Oil resistant','Home compost'],         meta: { flow: 'Community compost',            risk: 'Weak under long moisture', kh: '70% composted',            t_flow: 't1', t_risk: 't2' } },
-  { id: 'GL-005', img: '/banana-leaf.png',   name: 'Banana Leaf Food Wrap',       supplier: 'KhmerLeaf · Kandal Province',    tier: '1', mat: 'banana',   use: 'dry',      flow: 'compost',  price: '$0.08', chips: ['Banana leaf','Room temp','Home compost'],               meta: { flow: 'Backyard compost',             risk: 'Short shelf life',         kh: 'Very low footprint',       t_flow: 't1', t_risk: 't2' } },
-  { id: 'GL-006', img: '/products.png',      name: 'PET Clear Cup 16oz',          supplier: 'RecyclePlast · Phnom Penh',       tier: '2', mat: 'pet',      use: 'cold',     flow: 'recycle',  price: '$0.12', chips: ['PET plastic','Cold only','Informal recycle'],           meta: { flow: 'Waste picker network',         risk: 'Downcycling, microplastic', kh: '55% recycled',             t_flow: 't2', t_risk: 't2' } },
-  { id: 'GL-007', img: '/products.png',      name: 'Aluminum Can 330ml',          supplier: 'MetalKH · Phnom Penh',            tier: '2', mat: 'aluminum', use: 'cold',     flow: 'recycle',  price: '$0.28', chips: ['Aluminum','Cold only','High recycling'],                meta: { flow: 'Strong KH informal market',    risk: 'High mfg energy',          kh: '88% recycled',             t_flow: 't1', t_risk: 't2' } },
-  { id: 'GL-008', img: '/bagasse-bowl.png',  name: 'Bagasse Soup Container 500ml',supplier: 'EcoWrap Supplier · Phnom Penh',   tier: '1', mat: 'bagasse',  use: 'soup',     flow: 'compost',  price: '$0.21', chips: ['Bagasse','Liquid-safe','Home compost'],                 meta: { flow: 'Community compost',            risk: 'Mold after 6h wet',        kh: 'Best for hot foods',       t_flow: 't1', t_risk: 't2' } },
-  { id: 'GL-009', img: '/products.png',      name: 'rPET Cutlery Set',            supplier: 'GreenCutlery · Thailand import',  tier: '2', mat: 'pet',      use: 'cutlery',  flow: 'recycle',  price: '$0.09', chips: ['Recycled PET','Utensils','Recyclable'],                 meta: { flow: 'Informal recycling',           risk: 'Downcycling limit',        kh: 'Better than virgin plastic',t_flow: 't2', t_risk: 't2' } },
+  { id: 'GL-001', img: '/bagasse-bowl.png', name: 'Bagasse Round Bowl 750ml', supplier: 'EcoWrap Supplier · Phnom Penh', tier: '1', mat: 'bagasse', use: 'hot soup', flow: 'compost', price: '$0.18', chips: ['Bagasse', '95°C Max', 'Home compost', 'Low carbon'], meta: { flow: 'Community compost → backyard', risk: 'Mold if stored wet', kh: '72% composted', t_flow: 'green', t_risk: 'green' } },
+  { id: 'GL-002', img: '/palm-leaf.png', name: 'Palm Leaf Plate 10"', supplier: 'LeafPack Co. · Kampong Cham', tier: '1', mat: 'palm', use: 'dry oily', flow: 'compost', price: '$0.22', chips: ['Palm leaf', '120°C Max', 'Home compost', 'Oil resistant'], meta: { flow: 'Backyard compost', risk: 'Methane if landfill', kh: '68% composted', t_flow: 'green', t_risk: 'green' } },
+  { id: 'GL-003', img: '/bamboo-cup.png', name: 'Bamboo Fiber Cup 12oz', supplier: 'GreenViet · Cross-border', tier: '1', mat: 'bamboo', use: 'hot', flow: 'compost', price: '$0.31', chips: ['Bamboo fiber', '100°C Max', 'Home compost'], meta: { flow: 'Backyard compost', risk: 'Mold if stored damp', kh: '65% composted', t_flow: 'green', t_risk: 'red' } },
+  { id: 'GL-004', img: '/products.png', name: 'Molded Pulp Clamshell', supplier: 'EcoPulp KH · Phnom Penh', tier: '1', mat: 'pulp', use: 'oily', flow: 'compost', price: '$0.25', chips: ['Recycled pulp', 'Oil resistant', 'Home compost'], meta: { flow: 'Community compost', risk: 'Weak under long moisture', kh: '70% composted', t_flow: 'green', t_risk: 'amber' } },
+  { id: 'GL-005', img: '/banana-leaf.png', name: 'Banana Leaf Food Wrap', supplier: 'KhmerLeaf · Kandal Province', tier: '1', mat: 'banana', use: 'dry', flow: 'compost', price: '$0.08', chips: ['Banana leaf', 'Room temp', 'Home compost'], meta: { flow: 'Backyard compost', risk: 'Short shelf life', kh: 'Very low footprint', t_flow: 'green', t_risk: 'amber' } },
+  { id: 'GL-006', img: '/products.png', name: 'PET Clear Cup 16oz', supplier: 'RecyclePlast · Phnom Penh', tier: '2', mat: 'pet', use: 'cold', flow: 'recycle', price: '$0.12', chips: ['PET plastic', 'Cold only', 'Informal recycle'], meta: { flow: 'Waste picker network', risk: 'Downcycling, microplastic', kh: '55% recycled', t_flow: 'amber', t_risk: 'amber' } },
+  { id: 'GL-007', img: '/products.png', name: 'Aluminum Can 330ml', supplier: 'MetalKH · Phnom Penh', tier: '2', mat: 'aluminum', use: 'cold', flow: 'recycle', price: '$0.28', chips: ['Aluminum', 'Cold only', 'High recycling'], meta: { flow: 'Strong KH informal market', risk: 'High mfg energy', kh: '88% recycled', t_flow: 'green', t_risk: 'amber' } },
+  { id: 'GL-008', img: '/bagasse-bowl.png', name: 'Bagasse Soup Container 500ml', supplier: 'EcoWrap Supplier · Phnom Penh', tier: '1', mat: 'bagasse', use: 'soup', flow: 'compost', price: '$0.21', chips: ['Bagasse', 'Liquid-safe', 'Home compost'], meta: { flow: 'Community compost', risk: 'Mold after 6h wet', kh: 'Best for hot foods', t_flow: 'green', t_risk: 'amber' } },
+  { id: 'GL-009', img: '/products.png', name: 'rPET Cutlery Set', supplier: 'GreenCutlery · Thailand import', tier: '2', mat: 'pet', use: 'cutlery', flow: 'recycle', price: '$0.09', chips: ['Recycled PET', 'Utensils', 'Recyclable'], meta: { flow: 'Informal recycling', risk: 'Downcycling limit', kh: 'Better than virgin plastic', t_flow: 'amber', t_risk: 'amber' } },
 ];
 
-const TIER_CONFIG = {
-  '1': { cls: styles.tier1Tag, text: 'Tier 1', sub: 'Compostable' },
-  '2': { cls: styles.tier2Tag, text: 'Tier 2', sub: 'Recyclable' },
+const riskColor: Record<string, string> = {
+  green: 'text-green-700',
+  amber: 'text-amber-700',
+  red:   'text-red-600',
 };
 
-type FilterState = {
-  nf5: string;
-  tier: string;
-  mat: string;
-  use: string;
-  flow: string;
-  search: string;
-};
+type FilterState = { search: string; tier: string; mat: string; use: string; flow: string; nf5: string };
 
 export default function ShopPage() {
-  const [filters, setFilters] = useState<FilterState>({ nf5: 'all', tier: 'all', mat: '', use: '', flow: '', search: '' });
-  const [activeNF5, setActiveNF5] = useState('all');
-  const [activeTier, setActiveTier] = useState('all');
+  const [filters, setFilters] = useState<FilterState>({ search: '', tier: 'all', mat: '', use: '', flow: '', nf5: 'all' });
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  const updateFilter = (patch: Partial<FilterState>) => setFilters(f => ({ ...f, ...patch }));
+  const set = (patch: Partial<FilterState>) => setFilters(f => ({ ...f, ...patch }));
+  const clearFilter = (key: keyof FilterState) => set({ [key]: key === 'tier' || key === 'nf5' ? 'all' : '' });
 
   const filtered = PRODUCTS.filter(p => {
-    if (filters.search && !p.name.toLowerCase().includes(filters.search.toLowerCase()) && !p.supplier.toLowerCase().includes(filters.search.toLowerCase()) && !p.mat.toLowerCase().includes(filters.search.toLowerCase())) return false;
+    if (filters.search) {
+      const q = filters.search.toLowerCase();
+      if (!p.name.toLowerCase().includes(q) && !p.mat.toLowerCase().includes(q) && !p.supplier.toLowerCase().includes(q)) return false;
+    }
     if (filters.nf5 === 'fiber' && p.tier !== '1') return false;
     if (filters.nf5 === 'recyclable' && p.tier !== '2') return false;
     if (filters.nf5 === 'hot' && !p.use.includes('hot')) return false;
@@ -64,204 +61,309 @@ export default function ShopPage() {
     return true;
   });
 
-  const setNF5 = (v: string) => { setActiveNF5(v); updateFilter({ nf5: v }); };
-  const setTier = (v: string) => { setActiveTier(v); updateFilter({ tier: v }); };
-  const setSidebarMat = (v: string) => updateFilter({ mat: filters.mat === v ? '' : v });
-  const setSidebarUse = (v: string) => updateFilter({ use: filters.use === v ? '' : v });
-  const setSidebarFlow = (v: string) => updateFilter({ flow: filters.flow === v ? '' : v });
+  const nf5Filters = [
+    { v: 'all', l: 'All' },
+    { v: 'fiber', l: 'Natural Fiber' },
+    { v: 'recyclable', l: 'Recyclable' },
+    { v: 'hot', l: 'Hot Food' },
+    { v: 'cold', l: 'Cold Beverage' },
+    { v: 'oily', l: 'Oily Food' },
+  ];
 
   return (
-    <div className={styles.page}>
+    <div className="pt-[72px] min-h-screen bg-gray-50">
       {/* Header */}
-      <div className={styles.header}>
-        <div className="container">
-          <div className="section-eyebrow">Green Shop</div>
-          <h1 className="section-title">Verified <em>Eco-Packaging</em></h1>
-          <p className="section-sub">
-            Every product NF5-classified and GreenLink-verified. Only Tier 1 & Tier 2 materials listed — no greenwashing.
+      <div className="bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-600 font-mono mb-3">Green Shop</p>
+          <h1 className="font-display text-4xl lg:text-5xl font-bold text-green-950 mb-3">
+            Verified <em className="text-green-600">Eco-Packaging</em>
+          </h1>
+          <p className="text-gray-500 max-w-xl">
+            Every product NF5-classified and GreenLink-verified. Only Tier 1 & Tier 2 materials — no greenwashing.
           </p>
         </div>
-      </div>
 
-      {/* NF5 Filter Strip */}
-      <div className={styles.filterStrip}>
-        <div className="container">
-          <div className={styles.filterStripInner}>
-            <span className={styles.filterLabel}>NF5 Filter:</span>
-            {[
-              { v: 'all', l: 'All Materials' },
-              { v: 'fiber', l: 'Natural Fiber (Tier 1)' },
-              { v: 'recyclable', l: 'Recyclable (Tier 2)' },
-              { v: 'hot', l: 'Hot Food' },
-              { v: 'cold', l: 'Cold Beverage' },
-              { v: 'oily', l: 'Oily Food' },
-            ].map(b => (
+        {/* NF5 filter strip */}
+        <div className="max-w-7xl mx-auto px-6 pb-4">
+          <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-none">
+            <span className="text-xs font-mono font-medium text-gray-400 uppercase tracking-wider flex-shrink-0">NF5 Filter:</span>
+            {nf5Filters.map(btn => (
               <button
-                key={b.v}
-                className={`sort-btn ${activeNF5 === b.v ? 'active' : ''}`}
-                onClick={() => setNF5(b.v)}
-              >{b.l}</button>
+                key={btn.v}
+                onClick={() => set({ nf5: btn.v })}
+                className={`flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
+                  filters.nf5 === btn.v
+                    ? 'bg-green-700 text-white border-green-700 shadow-sm'
+                    : 'bg-white text-gray-500 border-gray-200 hover:border-green-400 hover:text-green-700'
+                }`}
+              >
+                {btn.l}
+              </button>
             ))}
           </div>
         </div>
       </div>
 
       {/* Layout */}
-      <div className="container">
-        <div className={styles.layout}>
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar */}
-          <aside className={styles.sidebar}>
-            <div className={styles.sidebarSection}>
-              <div className={styles.sidebarTitle}>Verification Tier</div>
-              {[{ v: 'all', l: 'All Tiers' }, { v: '1', l: 'Tier 1 — Compostable' }, { v: '2', l: 'Tier 2 — Recyclable' }].map(item => (
-                <div
-                  key={item.v}
-                  className={`${styles.filterItem} ${activeTier === item.v ? styles.filterItemActive : ''}`}
-                  onClick={() => setTier(item.v)}
-                >
-                  <div className={styles.filterDot} style={{ background: item.v === 'all' ? 'linear-gradient(135deg,#22c55e,#0d9488)' : item.v === '1' ? 'var(--t1)' : 'var(--t2)' }} />
-                  {item.l}
-                  {item.v !== 'all' && <span className={`${styles.miniTag} ${item.v === '1' ? styles.miniTagT1 : styles.miniTagT2}`}>{item.v === '1' ? 'Compostable' : 'Recyclable'}</span>}
+          <aside className={`flex-shrink-0 ${sidebarOpen ? 'w-full lg:w-64' : 'w-full lg:w-12'} transition-all duration-300`}>
+            <div className="sticky top-24 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+              {/* Sidebar header */}
+              <div 
+                className="flex items-center justify-between px-5 py-4 border-b border-gray-100 cursor-pointer"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+              >
+                <div className={`flex items-center gap-2 text-sm font-semibold text-green-900 ${!sidebarOpen ? 'lg:hidden' : ''}`}>
+                  <SlidersHorizontal size={15} className="text-green-600" />
+                  Filters
                 </div>
-              ))}
-            </div>
+                <div className="p-1.5 rounded-lg text-gray-400">
+                  {sidebarOpen ? (
+                    <X size={15} />
+                  ) : (
+                    <>
+                      <ChevronDown size={15} className="lg:hidden" />
+                      <SlidersHorizontal size={15} className="hidden lg:block" />
+                    </>
+                  )}
+                </div>
+              </div>
 
-            <div className={styles.sidebarSection}>
-              <div className={styles.sidebarTitle}>Material (Nature)</div>
-              {[
-                { v: 'bagasse', l: 'Bagasse' }, { v: 'bamboo', l: 'Bamboo' }, { v: 'palm', l: 'Palm Leaf' },
-                { v: 'banana', l: 'Banana Leaf' }, { v: 'pulp', l: 'Molded Pulp' }, { v: 'pet', l: 'PET' }, { v: 'aluminum', l: 'Aluminum' },
-              ].map(item => (
-                <div
-                  key={item.v}
-                  className={`${styles.filterItem} ${filters.mat === item.v ? styles.filterItemActive : ''}`}
-                  onClick={() => setSidebarMat(item.v)}
-                >{item.l}</div>
-              ))}
-            </div>
+              {sidebarOpen && (
+                <div className="p-5 space-y-6">
+                  {/* Tier */}
+                  <div>
+                    <p className="text-xs font-mono font-semibold text-gray-400 uppercase tracking-widest mb-3">Verification Tier</p>
+                    {[
+                      { v: 'all', l: 'All Tiers', dot: 'bg-gradient-to-r from-green-500 to-teal-500' },
+                      { v: '1',   l: 'Tier 1 — Compostable', dot: 'bg-green-500' },
+                      { v: '2',   l: 'Tier 2 — Recyclable',  dot: 'bg-amber-500' },
+                    ].map(item => (
+                      <button
+                        key={item.v}
+                        onClick={() => set({ tier: item.v })}
+                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm transition-all duration-150 mb-1 ${
+                          filters.tier === item.v ? 'bg-green-50 text-green-800 font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+                        }`}
+                      >
+                        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${item.dot}`} />
+                        {item.l}
+                        {filters.tier === item.v && <CheckCircle size={13} className="ml-auto text-green-600" />}
+                      </button>
+                    ))}
+                  </div>
 
-            <div className={styles.sidebarSection}>
-              <div className={styles.sidebarTitle}>Use Case (Function)</div>
-              {[
-                { v: 'hot', l: 'Hot beverage' }, { v: 'cold', l: 'Cold beverage' }, { v: 'soup', l: 'Soup / liquid food' },
-                { v: 'oily', l: 'Oily / fried food' }, { v: 'dry', l: 'Dry food' }, { v: 'cutlery', l: 'Cutlery / utensils' },
-              ].map(item => (
-                <div
-                  key={item.v}
-                  className={`${styles.filterItem} ${filters.use === item.v ? styles.filterItemActive : ''}`}
-                  onClick={() => setSidebarUse(item.v)}
-                >{item.l}</div>
-              ))}
-            </div>
+                  {/* Material */}
+                  <div>
+                    <p className="text-xs font-mono font-semibold text-gray-400 uppercase tracking-widest mb-3">Material</p>
+                    <div className="space-y-1">
+                      {['bagasse', 'bamboo', 'palm', 'banana', 'pulp', 'pet', 'aluminum'].map(m => (
+                        <button
+                          key={m}
+                          onClick={() => set({ mat: filters.mat === m ? '' : m })}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-sm capitalize transition-all duration-150 ${
+                            filters.mat === m ? 'bg-green-50 text-green-800 font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+                          }`}
+                        >
+                          {m === 'pet' ? 'PET' : m.charAt(0).toUpperCase() + m.slice(1)}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-            <div className={styles.sidebarSection}>
-              <div className={styles.sidebarTitle}>Cambodia Flow</div>
-              {[
-                { v: 'compost', l: 'Home Compostable' }, { v: 'recycle', l: 'Informally Recycled' },
-              ].map(item => (
-                <div
-                  key={item.v}
-                  className={`${styles.filterItem} ${filters.flow === item.v ? styles.filterItemActive : ''}`}
-                  onClick={() => setSidebarFlow(item.v)}
-                >{item.l}</div>
-              ))}
+                  {/* Use Case */}
+                  <div>
+                    <p className="text-xs font-mono font-semibold text-gray-400 uppercase tracking-widest mb-3">Use Case</p>
+                    <div className="space-y-1">
+                      {[
+                        { v: 'hot', l: 'Hot beverage' }, { v: 'cold', l: 'Cold beverage' },
+                        { v: 'soup', l: 'Soup / liquid' }, { v: 'oily', l: 'Oily food' },
+                        { v: 'dry', l: 'Dry food' }, { v: 'cutlery', l: 'Cutlery' },
+                      ].map(item => (
+                        <button
+                          key={item.v}
+                          onClick={() => set({ use: filters.use === item.v ? '' : item.v })}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-all duration-150 ${
+                            filters.use === item.v ? 'bg-green-50 text-green-800 font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+                          }`}
+                        >
+                          {item.l}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Flow */}
+                  <div>
+                    <p className="text-xs font-mono font-semibold text-gray-400 uppercase tracking-widest mb-3">Cambodia Flow</p>
+                    <div className="space-y-1">
+                      {[
+                        { v: 'compost', l: 'Home Compostable' },
+                        { v: 'recycle', l: 'Informally Recycled' },
+                      ].map(item => (
+                        <button
+                          key={item.v}
+                          onClick={() => set({ flow: filters.flow === item.v ? '' : item.v })}
+                          className={`w-full text-left px-3 py-2 rounded-xl text-sm transition-all duration-150 ${
+                            filters.flow === item.v ? 'bg-green-50 text-green-800 font-semibold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+                          }`}
+                        >
+                          {item.l}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </aside>
 
-          {/* Main */}
-          <main className={styles.main}>
+          {/* Main content */}
+          <div className="flex-1 min-w-0">
             {/* Toolbar */}
-            <div className={styles.toolbar}>
-              <div className={styles.searchBox}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <circle cx="7" cy="7" r="5" stroke="#6b9e7a" strokeWidth="1.5" />
-                  <path d="M11 11l3 3" stroke="#6b9e7a" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
+            <div className="flex items-center gap-3 mb-6 flex-wrap">
+              <div className="flex-1 min-w-[200px] flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-4 py-2.5 focus-within:border-green-400 focus-within:ring-2 focus-within:ring-green-100 transition-all">
+                <Search size={15} className="text-gray-400 flex-shrink-0" />
                 <input
                   type="text"
                   placeholder="Search products, materials..."
                   value={filters.search}
-                  onChange={e => updateFilter({ search: e.target.value })}
+                  onChange={e => set({ search: e.target.value })}
+                  className="flex-1 text-sm outline-none bg-transparent text-gray-700 placeholder-gray-400"
                 />
+                {filters.search && (
+                  <button onClick={() => set({ search: '' })} className="text-gray-300 hover:text-gray-500">
+                    <X size={13} />
+                  </button>
+                )}
               </div>
-              <div className={styles.sortRow}>
-                <button className={`sort-btn active`}>Best Match</button>
-                <button className="sort-btn">Price Low</button>
-                <button className="sort-btn">Tier 1 First</button>
+              <div className="text-sm text-gray-400 font-mono flex-shrink-0">
+                {filtered.length} results
               </div>
             </div>
 
             {/* NF5 Panel */}
-            <div className={styles.nf5Panel}>
-              <div className={styles.nf5PanelTitle}>NF5 Material Intelligence — Every product classified across 5 lenses</div>
-              <div className={styles.nf5Lenses}>
+            <div className="bg-gradient-to-br from-green-50 to-teal-50 border border-green-200/60 rounded-2xl p-5 mb-6">
+              <p className="text-xs font-mono font-semibold text-green-700 uppercase tracking-widest mb-4">
+                NF5 Material Intelligence — Every product classified across 5 lenses
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {[
-                  ['N','Nature','Composition & origin'],
-                  ['F','Function','Use case match'],
-                  ['F','Flow','End-of-life path'],
-                  ['F','Failure','Risk if mismanaged'],
-                  ['F','Footprint','Real impact score'],
-                ].map(([l, n, d], i) => (
-                  <div className={styles.lens} key={i}>
-                    <div className={styles.lensLetter}>{l}</div>
-                    <div className={styles.lensName}>{n}</div>
-                    <div className={styles.lensDesc}>{d}</div>
+                  { l: 'N', n: 'Nature', d: 'Composition & origin' },
+                  { l: 'F', n: 'Function', d: 'Use case match' },
+                  { l: 'F', n: 'Flow', d: 'End-of-life path' },
+                  { l: 'F', n: 'Failure', d: 'Risk if mismanaged' },
+                  { l: 'F', n: 'Footprint', d: 'Real impact score' },
+                ].map((item, i) => (
+                  <div key={i} className="bg-white/70 rounded-xl p-3 text-center border border-green-100/60 backdrop-blur-sm">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-green-600 to-teal-600 text-white flex items-center justify-center mx-auto mb-2 text-sm font-bold font-display">
+                      {item.l}
+                    </div>
+                    <div className="text-xs font-semibold text-green-900 mb-1">{item.n}</div>
+                    <div className="text-[10px] text-gray-400 leading-tight">{item.d}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Products Grid */}
+            {/* Products grid */}
             {filtered.length > 0 ? (
-              <div className={styles.productsGrid}>
-                {filtered.map(p => {
-                  const tc = TIER_CONFIG[p.tier];
-                  return (
-                    <div className={styles.productCard} key={p.id}>
-                      <div className={styles.productImg}>
-                        <Image src={p.img} alt={p.name} fill style={{ objectFit: 'cover' }} />
-                        <div className={styles.productBadges}>
-                          <span className={`${styles.tierBadge} ${tc.cls}`}>{tc.text} — {tc.sub}</span>
-                          <span className={styles.verifiedBadge}>Verified</span>
-                        </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                {filtered.map(p => (
+                  <div
+                    key={p.id}
+                    className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-green-900/8 hover:-translate-y-1.5 transition-all duration-300 group"
+                  >
+                    {/* Product image */}
+                    <div className="relative h-48 overflow-hidden bg-green-50">
+                      <Image
+                        src={p.img}
+                        alt={p.name}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      {/* Tier badge */}
+                      <div className="absolute top-3 left-3">
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold shadow-md backdrop-blur-sm ${
+                          p.tier === '1'
+                            ? 'bg-green-600/90 text-white'
+                            : 'bg-amber-500/90 text-white'
+                        }`}>
+                          {p.tier === '1' ? 'Tier 1 — Compostable' : 'Tier 2 — Recyclable'}
+                        </span>
                       </div>
-                      <div className={styles.productBody}>
-                        <div className={styles.productId}>{p.id}</div>
-                        <div className={styles.productName}>{p.name}</div>
-                        <div className={styles.productSupplier}>{p.supplier}</div>
-                        <div className={styles.chipRow}>
-                          {p.chips.map((c, ci) => (
-                            <span className={styles.nf5Chip} key={ci}>{c}</span>
-                          ))}
-                        </div>
-                        <div className={styles.productMeta}>
-                          <span><strong style={{ color: `var(--${p.meta.t_flow})` }}>Flow:</strong> {p.meta.flow}</span>
-                          <span><strong style={{ color: `var(--${p.meta.t_risk})` }}>Risk:</strong> {p.meta.risk}</span>
-                          <span><strong style={{ color: 'var(--t1)' }}>KH:</strong> {p.meta.kh}</span>
-                        </div>
-                        <div className={styles.productFooter}>
-                          <div className={styles.productPrice}>{p.price} <span>/unit</span></div>
-                          <button className={styles.addBtn}>+ Add</button>
-                        </div>
+                      {/* Verified badge */}
+                      <div className="absolute top-3 right-3">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-white/90 text-green-700 shadow-sm backdrop-blur-sm">
+                          <CheckCircle size={11} className="text-green-500" strokeWidth={2.5} />
+                          Verified
+                        </span>
                       </div>
                     </div>
-                  );
-                })}
+
+                    <div className="p-5">
+                      <div className="text-[10px] font-mono text-gray-300 mb-1 tracking-wider">{p.id}</div>
+                      <h3 className="font-display text-[15px] font-bold text-green-950 leading-snug mb-1">{p.name}</h3>
+                      <p className="text-xs text-gray-400 mb-3">{p.supplier}</p>
+
+                      {/* Chips */}
+                      <div className="flex flex-wrap gap-1.5 mb-3">
+                        {p.chips.map((c, ci) => (
+                          <span key={ci} className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-50 text-green-700 border border-green-200/60">
+                            {c}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Meta info */}
+                      <div className="bg-gray-50 rounded-xl p-3 mb-4 space-y-1">
+                        <p className="text-[11px] text-gray-500">
+                          <span className={`font-semibold ${riskColor[p.meta.t_flow]}`}>Flow: </span>
+                          {p.meta.flow}
+                        </p>
+                        <p className="text-[11px] text-gray-500">
+                          <span className={`font-semibold ${riskColor[p.meta.t_risk]}`}>Risk: </span>
+                          {p.meta.risk}
+                        </p>
+                        <p className="text-[11px] text-gray-500">
+                          <span className="font-semibold text-green-700">KH: </span>
+                          {p.meta.kh}
+                        </p>
+                      </div>
+
+                      {/* Footer */}
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="font-display text-2xl font-bold text-green-800">{p.price}</span>
+                          <span className="text-xs text-gray-400 ml-1">/unit</span>
+                        </div>
+                        <button className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-full transition-all duration-200 hover:shadow-md hover:shadow-green-600/25">
+                          + Add
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
-              <div className={styles.noResults}>
-                <div className={styles.noResultsIcon}>
-                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                    <circle cx="24" cy="24" r="20" stroke="#86efac" strokeWidth="2" />
-                    <path d="M16 24C16 19 20 15 26 16C26 21 22 26 16 24Z" fill="#bbf7d0" />
-                    <path d="M17 25C20 20 24 17 26 16" stroke="#4ade80" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
+              <div className="flex flex-col items-center justify-center py-24 text-center">
+                <div className="w-20 h-20 rounded-full bg-green-50 flex items-center justify-center mb-5">
+                  <Search size={28} className="text-green-300" />
                 </div>
-                <div className={styles.noResultsTitle}>No products match that filter</div>
-                <div className={styles.noResultsSub}>Try a different material or use case</div>
+                <h3 className="font-display text-xl font-bold text-green-950 mb-2">No products found</h3>
+                <p className="text-gray-400 text-sm max-w-xs">Try adjusting your filters or search term to find what you&apos;re looking for.</p>
+                <button
+                  onClick={() => setFilters({ search: '', tier: 'all', mat: '', use: '', flow: '', nf5: 'all' })}
+                  className="mt-6 px-5 py-2 border border-green-200 text-green-700 rounded-full text-sm font-semibold hover:bg-green-50 transition-colors"
+                >
+                  Clear all filters
+                </button>
               </div>
             )}
-          </main>
+          </div>
         </div>
       </div>
     </div>

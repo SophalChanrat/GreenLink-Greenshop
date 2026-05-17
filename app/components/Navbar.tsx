@@ -1,31 +1,33 @@
 'use client';
 import { useState, useEffect } from 'react';
-import styles from './Navbar.module.css';
-
-type Page = 'home' | 'shop' | 'community' | 'dashboard' | 'about';
+import Image from 'next/image';
+import { Menu, X, ArrowRight, ShoppingBag } from 'lucide-react';
+import type { Page } from '../page';
 
 interface NavbarProps {
   activePage: Page;
   onNavigate: (page: Page) => void;
 }
 
+const links: { id: Page; label: string }[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'shop', label: 'Green Shop' },
+  { id: 'community', label: 'Community' },
+  { id: 'about', label: 'About' },
+];
+
 export default function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const links: { id: Page; label: string }[] = [
-    { id: 'home', label: 'Home' },
-    { id: 'shop', label: 'Green Shop' },
-    { id: 'community', label: 'Community' },
-    { id: 'dashboard', label: 'Dashboard' },
-    { id: 'about', label: 'About' },
-  ];
+  const isDarkHero = activePage === 'home' || activePage === 'about';
+  const useWhiteText = isDarkHero && !scrolled;
 
   const handleNav = (page: Page) => {
     onNavigate(page);
@@ -34,78 +36,109 @@ export default function Navbar({ activePage, onNavigate }: NavbarProps) {
   };
 
   return (
-    <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
-      <div className={styles.inner}>
-        {/* Logo */}
-        <button className={styles.logo} onClick={() => handleNav('home')}>
-          <div className={styles.logoMark}>
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <circle cx="14" cy="14" r="14" fill="url(#logoGrad)" />
-              <path d="M8 18C8 13 13 9 19 10C19 15 14 20 8 18Z" fill="white" fillOpacity="0.9" />
-              <path d="M9 19C12 14 17 11 19 10" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-              <defs>
-                <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#16a34a" />
-                  <stop offset="1" stopColor="#0d9488" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-          <span className={styles.logoText}>GreenLink</span>
-        </button>
+    <header
+      className={`fixed top-0 md:top-4 inset-x-0 z-50 transition-all duration-500 md:px-6 ${
+        scrolled ? 'translate-y-0' : 'translate-y-0'
+      }`}
+    >
+      <div 
+      
+        className={`max-w-7xl mx-auto px-6 transition-all duration-500 ${
+          scrolled
+            ? 'bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] md:border border-b border-green-100/50 md:rounded-full py-1'
+            : 'bg-white/60 md:bg-white/10 backdrop-blur-md md:rounded-full md:border border-white/20 py-2 md:py-0'
+        }`}
+      >
+        <div className="flex items-center justify-between h-16 md:h-20 gap-4 md:gap-8">
+          {/* Logo */}
+          <button
+            onClick={() => handleNav('home')}
+            className="flex items-center gap-2 flex-shrink-0 group"
+          >
+            <Image
+              src="/GreenLink_NoBG_Green_Croped.png"
+              alt="GreenLink"
+              width={110}
+              height={30}
+              className={`object-contain transition-transform duration-200 group-hover:scale-[1.03] ${useWhiteText ? 'brightness-0 invert' : ''}`}
+              priority
+            />
+          </button>
 
-        {/* Desktop Nav */}
-        <ul className={styles.links}>
-          {links.map(link => (
-            <li key={link.id}>
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center justify-center gap-1 flex-1">
+            {links.map(link => (
               <button
-                className={`${styles.navLink} ${activePage === link.id ? styles.active : ''}`}
+                key={link.id}
                 onClick={() => handleNav(link.id)}
+                className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  activePage === link.id
+                    ? (useWhiteText ? 'text-white bg-white/20' : 'text-green-700 bg-green-50')
+                    : (useWhiteText ? 'text-white/80 hover:text-white hover:bg-white/10' : 'text-gray-600 hover:text-green-700 hover:bg-green-50/60')
+                }`}
               >
                 {link.label}
-                {activePage === link.id && <span className={styles.activeDot} />}
+                {activePage === link.id && (
+                  <span className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${useWhiteText ? 'bg-white' : 'bg-green-500'}`} />
+                )}
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </nav>
 
-        {/* CTA */}
-        <button className={styles.cta} onClick={() => handleNav('shop')}>
-          Shop Now
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
+          {/* CTA */}
+          <div className="hidden md:flex items-center gap-3 ml-auto">
+            <button
+              onClick={() => handleNav('shop')}
+              className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-full shadow-md transition-all duration-200 hover:-translate-y-0.5 ${
+                useWhiteText
+                  ? 'bg-white text-green-900 hover:bg-green-50 shadow-black/10'
+                  : 'bg-green-600 hover:bg-green-700 text-white shadow-green-600/25 hover:shadow-green-600/30'
+              }`}
+            >
+              <ShoppingBag size={15} strokeWidth={2.2} />
+              Shop Now
+            </button>
+          </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className={styles.mobileToggle}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          <span className={`${styles.bar} ${mobileOpen ? styles.bar1Open : ''}`} />
-          <span className={`${styles.bar} ${mobileOpen ? styles.bar2Open : ''}`} />
-          <span className={`${styles.bar} ${mobileOpen ? styles.bar3Open : ''}`} />
-        </button>
+          {/* Mobile Toggle */}
+          <button
+            className={`md:hidden ml-auto p-2 rounded-lg transition-colors ${
+              useWhiteText ? 'text-white hover:bg-white/10' : 'text-gray-600 hover:bg-green-50 hover:text-green-700'
+            }`}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className={styles.mobileMenu}>
+        <div className="md:hidden border-t border-green-100 bg-white/98 backdrop-blur-xl px-6 py-4 flex flex-col gap-1 shadow-lg">
           {links.map(link => (
             <button
               key={link.id}
-              className={`${styles.mobileLink} ${activePage === link.id ? styles.mobileLinkActive : ''}`}
               onClick={() => handleNav(link.id)}
+              className={`text-left px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                activePage === link.id
+                  ? 'bg-green-50 text-green-700 font-semibold'
+                  : 'text-gray-600 hover:bg-green-50 hover:text-green-700'
+              }`}
             >
               {link.label}
             </button>
           ))}
-          <button className={`${styles.cta} ${styles.mobileCta}`} onClick={() => handleNav('shop')}>
-            Shop Now →
+          <button
+            onClick={() => handleNav('shop')}
+            className="mt-3 flex items-center justify-center gap-2 px-5 py-3 bg-green-600 text-white text-sm font-semibold rounded-full shadow-md"
+          >
+            <ShoppingBag size={15} />
+            Shop Now
+            <ArrowRight size={14} />
           </button>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

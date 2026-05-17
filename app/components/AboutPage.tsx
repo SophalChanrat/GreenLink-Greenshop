@@ -1,113 +1,219 @@
 import Image from 'next/image';
-import styles from './AboutPage.module.css';
-
-type Page = 'home' | 'shop' | 'community' | 'dashboard' | 'about';
+import {
+  ArrowRight, FlaskConical, Flag, BarChart3, HandshakeIcon,
+  ShieldCheck, Network, CheckCircle2, Globe
+} from 'lucide-react';
+import type { Page } from '../page';
 
 interface AboutPageProps {
   onNavigate: (page: Page) => void;
 }
 
 const MISSION_CARDS = [
-  { icon: 'flask', title: 'Material Intelligence',  desc: 'Every product classified through the NF5 framework — Nature, Function, Flow, Failure, Footprint. Real science, not marketing language.' },
-  { icon: 'flag',  title: 'Cambodia-First',         desc: "We classify materials based on Cambodia's actual waste infrastructure — not European standards that don't apply here. PLA isn't eco here. We say that clearly." },
-  { icon: 'chart', title: 'Transparent Impact',     desc: 'Every café partner sees real data: plastic avoided, CO₂ impact, product tier ratios. No vague claims — only numbers you can trust and report.' },
-  { icon: 'hand',  title: 'Community Driven',       desc: 'GreenLink Verified badges recognize businesses making genuine sustainable choices. The community map shows who\'s leading by district across Phnom Penh.' },
-  { icon: 'leaf',  title: 'Supplier Accountability',desc: 'Suppliers must pass GreenLink verification before listing. Tier 3 products (PLA with no composting facility) are never listed. Standards matter.' },
-  { icon: 'globe', title: 'Systems Thinking',       desc: "We connect material + infrastructure + behavior. That's how you move from 'eco packaging seller' to genuine waste intelligence platform." },
+  { Icon: FlaskConical, title: 'Material Intelligence', desc: 'Every product classified through the NF5 framework — Nature, Function, Flow, Failure, Footprint. Real science, not marketing language.' },
+  { Icon: Flag,         title: 'Cambodia-First',        desc: "We classify materials based on Cambodia's actual waste infrastructure — not European standards that don't apply here. PLA isn't eco here." },
+  { Icon: BarChart3,    title: 'Transparent Impact',    desc: 'Every café partner sees real data: plastic avoided, CO₂ impact, product tier ratios. No vague claims — only numbers you can trust.' },
+  { Icon: Globe,        title: 'Community Driven',      desc: 'GreenLink Verified badges recognize businesses making genuine sustainable choices. The community map shows who\'s leading by district.' },
+  { Icon: ShieldCheck,  title: 'Supplier Accountability',desc: 'Suppliers must pass GreenLink verification before listing. Tier 3 products (PLA with no composting facility) are never listed.' },
+  { Icon: Network,      title: 'Systems Thinking',      desc: "We connect material + infrastructure + behavior. That's how you move from 'eco packaging seller' to genuine waste intelligence platform." },
 ];
 
-const ICON_SVGS: Record<string, React.ReactNode> = {
-  flask: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 3h6M9 3v7l-4 8a1 1 0 00.89 1.45h12.22A1 1 0 0019 17l-4-7V3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><circle cx="9.5" cy="14.5" r="1" fill="currentColor"/><circle cx="13" cy="16" r="1" fill="currentColor"/></svg>,
-  flag:  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  chart: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M7 16l4-5 4 3 4-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  hand:  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 9V7a2 2 0 00-4 0v2M13 9V5a2 2 0 00-4 0v4M9 9v1a2 2 0 00-4 0V14a7 7 0 007 7h2a7 7 0 003-13.33V9a2 2 0 00-4 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>,
-  leaf:  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 21C5 21 7 12 12 9C17 6 21 5 21 5C21 5 21 9 18 13C15 17 10 19 5 21Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="M5 21L10 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>,
-  globe: <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8"/><path d="M3 12h18M12 3c-3 3-3 12 0 18M12 3c3 3 3 12 0 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>,
-};
-
-const ABOUT_STATS = [
-  { val: 'NF5',  lbl: 'Classification Standard' },
-  { val: '0',    lbl: 'Tier 3 Products Listed' },
-  { val: '4.2t', lbl: 'Plastic Avoided/Month' },
-  { val: '12',   lbl: 'Districts in Phnom Penh' },
+const STATS = [
+  { val: 'NF5',  lbl: 'Classification standard', desc: 'Proprietary framework' },
+  { val: '0',    lbl: 'Tier 3 products listed',   desc: 'Zero tolerance policy' },
+  { val: '4.2t', lbl: 'Plastic avoided / month',  desc: 'Real measured impact' },
+  { val: '12',   lbl: 'Districts in Phnom Penh',  desc: 'Community coverage' },
 ];
 
 export default function AboutPage({ onNavigate }: AboutPageProps) {
   return (
-    <div className={styles.page}>
-      {/* Hero */}
-      <div className={styles.heroWrap}>
-        <div className={styles.heroImgContainer}>
-          <Image src="/about-team.png" alt="GreenLink team in Cambodia" fill style={{ objectFit: 'cover' }} />
-          <div className={styles.heroOverlay} />
+    <div className="">
+
+      {/* ─── HERO ──────────────────────────────── */}
+      <section className="relative min-h-[75vh] flex items-end overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/about-team.png"
+            alt="GreenLink team in Cambodia"
+            fill
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-green-950 via-green-950/70 to-green-900/30" />
         </div>
-        <div className={styles.heroContent}>
-          <div className="container">
-            <div className="section-eyebrow" style={{ color: 'var(--g4)' }}>About GreenLink</div>
-            <h1 className={styles.heroTitle}>
-              Packaging that&apos;s <em style={{ color: 'var(--g4)' }}>honest</em><br />
-              about its footprint
-            </h1>
-            <p className={styles.heroSub}>
-              We&apos;re not a greenwashing platform. GreenLink builds material intelligence for
-              Cambodia&apos;s actual waste infrastructure — because good intentions aren&apos;t enough.
-            </p>
-            <div className={styles.heroActions}>
-              <button className="btn-primary" onClick={() => onNavigate('shop')}>Explore the Shop →</button>
-              <button className="btn-outline" style={{ borderColor: 'rgba(255,255,255,0.5)', color: '#fff' }} onClick={() => onNavigate('community')}>Join the Community</button>
-            </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 md:pt-40 w-full">
+          <p className="text-xs font-semibold tracking-widest uppercase text-green-400 font-mono mb-4">About GreenLink</p>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-bold text-white mb-6 max-w-3xl leading-[1.08]">
+            Packaging that&apos;s{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400 italic">honest</span>
+            <br />about its footprint
+          </h1>
+          <p className="text-green-200/70 text-lg max-w-xl leading-relaxed mb-10">
+            We&apos;re not a greenwashing platform. GreenLink builds material intelligence for
+            Cambodia&apos;s actual waste infrastructure — because good intentions aren&apos;t enough.
+          </p>
+          <div className="flex gap-4 flex-wrap">
+            <button
+              onClick={() => onNavigate('shop')}
+              className="flex items-center gap-2 px-7 py-3.5 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-full shadow-xl shadow-green-500/30 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Explore the Shop
+              <ArrowRight size={16} />
+            </button>
+            <button
+              onClick={() => onNavigate('community')}
+              className="flex items-center gap-2 px-7 py-3.5 bg-white/10 border border-white/25 text-white font-semibold rounded-full hover:bg-white/20 transition-all duration-200 backdrop-blur-sm"
+            >
+              Join the Community
+            </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Mission Cards */}
-      <section className="section">
-        <div className="container">
-          <div className="section-eyebrow">Our Principles</div>
-          <h2 className="section-title">What we stand <em>for</em></h2>
-          <div className={styles.missionGrid}>
-            {MISSION_CARDS.map((m, i) => (
-              <div className={styles.missionCard} key={i}>
-                <div className={styles.missionIcon}>
-                  {ICON_SVGS[m.icon]}
+      {/* ─── MISSION CARDS ─────────────────────── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-xs font-semibold tracking-widest uppercase text-green-600 font-mono mb-4">Our Principles</p>
+            <h2 className="font-display text-4xl lg:text-5xl font-bold text-green-950 mb-4">
+              What we stand <em className="text-green-600">for</em>
+            </h2>
+            <p className="text-gray-500 text-lg">
+              Six core commitments that differentiate GreenLink from every other &quot;eco&quot; platform.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {MISSION_CARDS.map((card, i) => {
+              const Icon = card.Icon;
+              return (
+                <div
+                  key={i}
+                  className="group bg-gray-50 border border-gray-100 rounded-2xl p-7 hover:shadow-xl hover:shadow-green-900/8 hover:-translate-y-1.5 transition-all duration-300"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-green-50 border border-green-100 flex items-center justify-center mb-5 text-green-700 group-hover:bg-gradient-to-br group-hover:from-green-600 group-hover:to-teal-600 group-hover:text-white group-hover:border-transparent group-hover:shadow-lg group-hover:shadow-green-500/25 transition-all duration-300">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-green-950 mb-3">{card.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{card.desc}</p>
                 </div>
-                <div className={styles.missionTitle}>{m.title}</div>
-                <div className={styles.missionDesc}>{m.desc}</div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── STATS STRIP ───────────────────────── */}
+      <section className="py-16 bg-green-600">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {STATS.map((s, i) => (
+              <div key={i} className="text-center">
+                <div className="font-display text-5xl font-bold text-white mb-2">{s.val}</div>
+                <div className="text-sm font-semibold text-green-100 mb-1">{s.lbl}</div>
+                <div className="text-xs text-green-200/50 font-mono">{s.desc}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Stats Strip */}
-      <div className="stats-strip">
-        {ABOUT_STATS.map((s, i) => (
-          <div className="strip-stat" key={i}>
-            <div className="strip-val">{s.val}</div>
-            <div className="strip-lbl">{s.lbl}</div>
-          </div>
-        ))}
-      </div>
+      {/* ─── STORY SPLIT ───────────────────────── */}
+      <section className="py-24 bg-green-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20 order-2 lg:order-1">
+              <Image src="/about-team.png" alt="GreenLink team" fill className="object-cover" />
+            </div>
 
-      {/* Team section */}
-      <section className="section section-alt">
-        <div className="container">
-          <div className={styles.teamGrid}>
-            <div className={styles.teamText}>
-              <div className="section-eyebrow">Our Story</div>
-              <h2 className="section-title">Built in <em>Cambodia</em>,<br />for Cambodia</h2>
-              <p className="section-sub" style={{ marginBottom: 24 }}>
+            <div className="order-1 lg:order-2">
+              <p className="text-xs font-semibold tracking-widest uppercase text-green-600 font-mono mb-4">Our Story</p>
+              <h2 className="font-display text-4xl lg:text-5xl font-bold text-green-950 mb-6">
+                Built in <em className="text-green-600">Cambodia</em>,<br />for Cambodia
+              </h2>
+              <p className="text-gray-500 leading-relaxed mb-5">
                 GreenLink was born from a simple frustration: &quot;eco-friendly&quot; products being sold
                 in Phnom Penh that would take 500 years to break down in Cambodia&apos;s actual landfills.
               </p>
-              <p className="section-sub">
+              <p className="text-gray-500 leading-relaxed mb-8">
                 We built the NF5 framework to provide honest, infrastructure-aware classification.
                 Not European composting standards. Not theoretical carbon math. Real answers for
                 Cambodia&apos;s waste reality.
               </p>
+
+              {/* Principles list */}
+              <div className="space-y-3 mb-10">
+                {[
+                  'Infrastructure-aware material classification',
+                  'Real end-of-life outcome tracking',
+                  'Zero tolerance for Tier 3 greenwashing',
+                  'Verified supplier accountability',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3 text-sm text-gray-600">
+                    <CheckCircle2 size={16} className="text-green-600 flex-shrink-0" strokeWidth={2.2} />
+                    {item}
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={() => onNavigate('shop')}
+                className="flex items-center gap-2 px-7 py-3.5 bg-green-700 hover:bg-green-800 text-white font-semibold rounded-full shadow-md shadow-green-700/25 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                See Verified Products
+                <ArrowRight size={16} />
+              </button>
             </div>
-            <div className={styles.teamImgWrap}>
-              <Image src="/about-team.png" alt="GreenLink team" fill style={{ objectFit: 'cover', borderRadius: '20px' }} />
+          </div>
+        </div>
+      </section>
+
+      {/* ─── NF5 TEASER ────────────────────────── */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="bg-gradient-to-br from-green-950 to-teal-900 rounded-3xl overflow-hidden">
+            <div className="p-12 lg:p-16">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                  <p className="text-xs font-mono font-semibold tracking-widest uppercase text-green-400 mb-4">The NF5 Framework</p>
+                  <h2 className="font-display text-4xl font-bold text-white mb-5">
+                    Five lenses.<br />
+                    <span className="text-green-400">One honest score.</span>
+                  </h2>
+                  <p className="text-green-200/65 leading-relaxed mb-8">
+                    Every product is evaluated across Nature, Function, Flow, Failure, and Footprint —
+                    before it&apos;s ever listed on GreenLink. No shortcuts. No exceptions.
+                  </p>
+                  <button
+                    onClick={() => onNavigate('shop')}
+                    className="flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-400 text-white font-semibold rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-green-500/30"
+                  >
+                    See Products in Action
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3">
+                  {[
+                    { letter: 'N', name: 'Nature',    q: 'What is it made of?' },
+                    { letter: 'F', name: 'Function',  q: 'What is it used for?' },
+                    { letter: 'F', name: 'Flow',      q: 'Where does it go?' },
+                    { letter: 'F', name: 'Failure',   q: 'Where does it break?' },
+                    { letter: 'F', name: 'Footprint', q: 'What is the impact?' },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 bg-white/8 border border-white/10 rounded-xl px-4 py-3 hover:bg-white/12 transition-colors">
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center flex-shrink-0">
+                        <span className="font-display text-white font-bold text-base">{item.letter}</span>
+                      </div>
+                      <div>
+                        <div className="text-xs font-mono font-semibold text-green-400 uppercase tracking-wide">{item.name}</div>
+                        <div className="text-sm text-white/80">{item.q}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
